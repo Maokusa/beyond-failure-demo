@@ -1,0 +1,1 @@
+window.G=window.G||{};G.coverTex={bg:"assets/ink/tex_bg.webp",bg_d:"assets/ink/tex_bg_d.webp",bg_z:"assets/ink/tex_bg_z.webp",obj:"assets/ink/tex_obj.webp",obj_d:"assets/ink/tex_obj_d.webp",obj_z:"assets/ink/tex_obj_z.webp",paper:"assets/ink/tex_paper.webp",wide:"assets/ink/tex_wide.webp"};

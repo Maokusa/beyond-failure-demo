@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17241f">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<title>&#19981;&#27490;&#25346;&#31185; · 逛地图</title>
+<style>#kai-b{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;background:#17241f radial-gradient(circle,rgba(134,226,197,.22) 0 2px,transparent 2.6px) 0 0/22px 22px;transition:opacity .3s}#kai-b.off{opacity:0}
+#kai-b>div{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:#f3efe2 center/100% 100% no-repeat}
+html.kai-w :not(#kai-b,#kai-b *,#kai-t,#kai-t *),html.kai-w ::before,html.kai-w ::after{background-image:none!important;border-image-source:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+#kai-t{position:absolute;z-index:40;display:flex;align-items:center;gap:14px;padding:9px 18px 11px;transform-origin:0 0;color:#17241f;background:#fffffb;border:4px solid #17241f;box-shadow:7px 7px 0 #86e2c5;font:900 24px/1 "PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;pointer-events:none;transition:opacity .2s}
+#kai-t.off{opacity:0}#kai-t i{position:relative;width:180px;height:22px;border:4px solid #17241f;background:#dfe9e4;overflow:hidden}#kai-t u{position:absolute;inset:0 auto 0 0;width:0;background:radial-gradient(circle,rgba(255,255,255,.5) 0 2.4px,transparent 3px) 0 0/10px 10px,#ff7f97}#kai-t em{min-width:2.4em;font-style:normal;font-size:21px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<script>(()=>{
+ const M=new Map(),box={getItem:k=>M.has(String(k))?M.get(String(k)):null,setItem:(k,v)=>{M.set(String(k),String(v))},removeItem:k=>{M.delete(String(k))},clear:()=>M.clear(),key:i=>[...M.keys()][i]??null,get length(){return M.size}};
+ for(const n of ['localStorage','sessionStorage'])try{Object.defineProperty(window,n,{configurable:true,get:()=>box})}catch(e){}
+ const d=document.documentElement,get=(o,n)=>Object.getOwnPropertyDescriptor(o,n)?.get,iw=get(window,'innerWidth'),ih=get(window,'innerHeight'),W=iw?()=>iw.call(window):()=>d.clientWidth,H=ih?()=>ih.call(window):()=>d.clientHeight,touch=matchMedia('(pointer:coarse)').matches||/[?&]shouji\b/.test(location.search);
+ let rot=false;const Z=window.ZS={touch,get rot(){return rot},lay};
+ function lay(){const w=W(),h=H(),L=Math.max(w,h),s=Math.min(w,h);rot=touch&&h>w;d.classList.toggle('sj',touch&&Math.min(L/1600,s/900)<.8);d.classList.toggle('touch',touch);d.classList.toggle('zs-rot',rot);d.style.setProperty('--vw_',w+'px');d.style.setProperty('--vh_',h+'px')}
+ if(iw&&ih)try{Object.defineProperty(window,'innerWidth',{configurable:true,get:()=>rot?H():W()});Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>rot?W():H()})}catch(e){}
+ const box_=r=>new DOMRect(r.top,W()-r.right,r.height,r.width);
+ for(const P of [Element.prototype,Range.prototype]){const g=P.getBoundingClientRect;P.getBoundingClientRect=function(){const r=g.call(this);return rot?box_(r):r}}
+ {const E=MouseEvent.prototype,x=get(E,'clientX'),y=get(E,'clientY');if(x&&y)for(const [n,f] of [['clientX',function(){return rot?y.call(this):x.call(this)}],['clientY',function(){return rot?W()-x.call(this):y.call(this)}]])Object.defineProperty(E,n,{configurable:true,get:f})}
+ {const f=Document.prototype.elementFromPoint;Document.prototype.elementFromPoint=function(x,y){return rot?f.call(this,W()-y,x):f.call(this,x,y)}}
+ lay();for(const n of ['resize','orientationchange'])addEventListener(n,lay,true);
+ if(touch)addEventListener('click',function f(){removeEventListener('click',f,true);if(window!==top)return;const r=d.requestFullscreen;if(r)Promise.resolve(r.call(d,{navigationUI:'hide'})).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})},true);
+ addEventListener('contextmenu',e=>{if(touch)e.preventDefault()});
+ {const t=document.createElement('audio');t.volume=.5;if(t.volume!==.5){
+  const AC=window.AudioContext||window.webkitAudioContext,A0=window.Audio,all=[],spare=[];let C=null;
+  const MU='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA'+'gICA'.repeat(133)+'';
+  const link=q=>{if(!C||q.g)return;try{q.g=C.createGain();q.g.gain.value=q.v;C.createMediaElementSource(q.a).connect(q.g);q.g.connect(C.destination)}catch(e){}};
+  const hook=a=>{const q={a,v:1,g:null,ok:false,want:false},play=a.play.bind(a),stop=a.pause.bind(a);all.push(q);a.__yin=q;
+   Object.defineProperty(a,'volume',{configurable:true,get:()=>q.v,set:v=>{q.v=v;if(q.g)q.g.gain.value=v}});
+   a.play=()=>{q.want=true;link(q);const p=play();p&&p.then(()=>{q.ok=true},()=>{});return p};a.pause=()=>{q.want=false;stop()};q.stop=stop;q.play=play;return q};
+  const wakeUp=()=>{try{C=C||new AC();if(C.state!=='running')C.resume();
+   while(spare.length<4){const q=hook(new A0(MU));q.sp=true;spare.push(q)}
+   for(const q of all){link(q);if(q.ok)continue;if(!q.sp&&!q.want)continue;const p=q.play();p&&p.then(()=>{q.ok=true;if(!q.want)q.stop()},()=>{})}}catch(e){}};
+  for(const n of ['touchend','click'])window.addEventListener(n,wakeUp,true);
+  window.Audio=function(s){const i=spare.findIndex(q=>q.ok),q=i<0?hook(new A0()):spare.splice(i,1)[0];q.sp=false;if(s!==undefined)q.a.src=s;return q.a};window.Audio.prototype=A0.prototype}}
+})();
+
+window.__LITE={"bg": ["assets/ink/lt_bg.webp", 31604], "bg_d": ["assets/ink/lt_bg_d.webp", 42502], "bg_z": ["assets/ink/tex_bg_z.webp", 3876], "obj": ["assets/ink/lt_obj.webp", 281210], "obj_d": ["assets/ink/lt_obj_d.webp", 79834], "obj_z": ["assets/ink/tex_obj_z.webp", 42548], "paper": ["assets/ink/lt_paper.webp", 38344], "wide": ["assets/ink/tex_wide.webp", 24792]};window.__KP="assets/ink/kai_*.webp";window.__CODE=[43, 419468];window.__PRE=[];window.__FN=["SH","WK"];window.__FONT="@font-face{font-family:SH;src:url(assets/ink/fonts/SH.woff) format('woff');font-weight:100 900;font-display:swap}@font-face{font-family:WK;src:url(assets/ink/fonts/WK.woff) format('woff');font-display:swap}";
+(()=>{
+ const LT=window.__LITE;if(!LT)return;const $=s=>document.querySelector(s),H=document.documentElement,wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const box=document.createElement('div');box.id='kai-t';box.setAttribute('role','status');box.innerHTML='<b>正在开机</b><i><u></u></i><em>0%</em>';
+ // 开机画面自己一层，放在最上面：样式和程序还没到也能先看见
+ const bt=document.createElement('div'),pl=document.createElement('div');bt.id='kai-b';bt.append(pl);pl.append(box);H.append(bt);          // 挂在最外层：手机竖拿时整个页面会被转一下，它自己转，别转两次
+ {const h=new Date().getHours(),k=h>=6&&h<17?'day':h>=17&&h<20?'eve':'night';if(window.__KP)pl.style.backgroundImage=`url(${__KP.replace('*',k)})`}
+ // 横竖每一帧自己核对：网页刚开头时手机报的大小会变
+ const lay=()=>{const w=H.clientWidth,h=H.clientHeight||innerHeight,r=!!(window.ZS&&ZS.touch)&&h>w,s=`translate(-50%,-50%) rotate(${r?90:0}deg) scale(${Math.min(Math.max(w,h)/1600,Math.min(w,h)/900)})`;if(window.ZS&&ZS.touch||w>=h){if(pl._t!==s)pl.style.transform=pl._t=s}else if(pl._t!==(pl._u=`translate(-50%,-50%) scale(${Math.min(w/1600,h/900)})`))pl.style.transform=pl._t=pl._u};lay();
+ // 排队：开机的时候只拿封面要用的，别的图先记着，等掀电脑那段到了再一张张放行
+ H.classList.add('kai-w');let gate=true;const Q=[],D=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src'),VIP=/^(blob|data):|ink\/(lt_|tex_|pc_|nb_|bk_|land_|act_|cover_)/;
+ Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:true,get(){return this.__q||D.get.call(this)},set(v){v=String(v);if(gate&&v&&!VIP.test(v)){this.__q=v;Q.push(this);return}this.__q='';D.set.call(this,v)}});
+ const free=async()=>{if(!gate)return;gate=false;H.classList.remove('kai-w');const go=async()=>{for(let i;i=Q.shift();){const v=i.__q;if(!v)continue;i.__q='';await new Promise(ok=>{i.addEventListener('load',ok,{once:true});i.addEventListener('error',ok,{once:true});setTimeout(ok,9000);D.set.call(i,v)})}};await Promise.all([go(),go(),go(),go()])};
+ const AT={pc:[706,560,-6.5,'正在开机'],nb:[1180,640,14,'正在翻开'],bk:[70,560,-14,'正在抽出来']};let goal=0,cur=0,raf=0,on=true,read=null;
+ const put=k=>{const [x,y,r,s]=AT[k]||AT.pc;box.firstChild.textContent=s;box.style.cssText=`left:${x}px;top:${y}px;rotate:${r}deg`};put('pc');
+ const step=()=>{raf=0;if(bt.isConnected)lay();if(read)goal=Math.max(goal,Math.min(1,read()||0));cur+=(goal-cur)*.16;if(goal-cur<.004)cur=goal;box.children[1].firstChild.style.width=cur*100+'%';box.lastChild.textContent=Math.round(cur*100)+'%';if(on)raf=requestAnimationFrame(step)};
+ const show=(k,f)=>{$('#stage').append(box);put(k);goal=cur=0;read=f||null;on=true;box.classList.remove('off');if(!raf)raf=requestAnimationFrame(step)},hide=()=>{on=false;read=null;box.classList.add('off')};raf=requestAnimationFrame(step);
+ // ---------- 先拿的小贴图：边下边记，好让进度条照真的走 ----------
+ const CD=window.__CODE||[0,0],total=Object.values(LT).reduce((a,[,n])=>a+n,0)+CD[1],got={};let cn=0;const tell=()=>{goal=Math.min(1,(Object.values(got).reduce((a,b)=>a+b,0)+(CD[0]?Math.min(1,cn/CD[0])*CD[1]:0))/total)};
+ if(CD[0])try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(/\.(js|css)(\?|$)/.test(e.name))cn++;tell()}).observe({type:'resource',buffered:true})}catch(e){}
+ async function grab(k){const [u,n]=LT[k];try{const r=await fetch(u);if(!r.ok||!r.body)throw 0;const rd=r.body.getReader(),L=[];let s=0;for(;;){const {done,value}=await rd.read();if(done)break;L.push(value);s+=value.length;got[k]=Math.min(n,s);tell()}got[k]=n;tell();return URL.createObjectURL(new Blob(L,{type:'image/webp'}))}catch(e){return u}}
+ const early={};for(const k in LT)early[k]=grab(k);                               // 网页一到就开始拿，不等后面的程序
+ let play;const first=new Promise(r=>play=r);
+ // 动画整个拿下来再放：不会放到一半卡住，苹果手机不点也能先拿好，进度也是真的
+ const FM={},mv=u=>window.ZS&&ZS.touch?u.replace('ink/','ink/s_'):u;
+ const film=u=>{const f=FM[u]||(FM[u]={p:0});return f.w||(f.w=(async()=>{try{const r=await fetch(u);if(!r.ok||!r.body)throw 0;const n=+r.headers.get('content-length')||3e5,rd=r.body.getReader(),L=[];let s=0;for(;;){const {done,value}=await rd.read();if(done)break;L.push(value);s+=value.length;f.p=Math.min(.99,s/n)}f.p=1;f.ok=true;return URL.createObjectURL(new Blob(L,{type:'video/mp4'}))}catch(e){f.p=1;f.ok=true;return u}})())};
+ const got_=v=>!!(v._s&&FM[v._s]&&FM[v._s].ok),full=v=>got_(v)&&v.readyState>2,part=v=>v._s&&FM[v._s]?FM[v._s].p:0,has=async(v,ms)=>{for(let t=0;t<ms&&!got_(v);t+=60)await wait(60)};
+ // 后面的东西：一次拿两样；页面上别处要用时，浏览器会直接用这份
+ async function line(L){const KEEP=window.__KEEP=window.__KEEP||[],go=async()=>{for(;;){const u=L.shift();if(!u)return;await new Promise(ok=>{const i=new Image();KEEP.push(i);i.onload=i.onerror=ok;i.src=u})}};await Promise.all([go(),go()])}
+ let fonts;const font=()=>fonts||(fonts=(async()=>{const s=document.createElement('style');s.textContent=window.__FONT||'';document.head.append(s);try{await Promise.race([Promise.all((window.__FN||[]).map(n=>document.fonts.load('700 20px '+n,'开'))),wait(20000)])}catch(e){}})());
+ window.KAI={up(){if(bt.isConnected){bt.classList.add('off');setTimeout(()=>bt.remove(),360)}},show,hide,full,part,first,film,mv,has,
+  async tex(names,load){await Promise.all(names.map(async k=>{const src=early[k]?await early[k]:null;try{await load(k,src)}catch(e){if(!src)throw e;await load(k)}if(src&&src.startsWith('blob:'))URL.revokeObjectURL(src)}));goal=1;hide();KAI.up();play()},
+  // 封面亮了以后：掀电脑那段 → 字、宿舍要用的图 → 别的动画 → 清楚的大贴图
+  async after({pc,soon,more,big}){await has(pc,20000);await Promise.race([Promise.all((soon?soon():[]).map(u=>new Promise(ok=>{const i=new Image();(window.__KEEP=window.__KEEP||[]).push(i);i.onload=i.onerror=ok;i.src=u}))),wait(6000)]);const fr=free();await Promise.all([font(),fr,line((window.__PRE||[]).slice())]);await more();await big()}};
+ addEventListener('pointerdown',()=>setTimeout(font,2500),{once:true});
+})();</script>
+<link rel="stylesheet" href="all.css?v=5f5f358436">
+<div id="wrap">
+  <div id="stage">
+    <!-- 标题 -->
+    <section id="scr-title" class="screen">
+      <button id="btn-new">开始游戏</button>
+      <button id="btn-continue">继续游戏</button>
+      <button id="btn-load">读档</button>
+    </section>
+
+    <!-- 对话/事件 -->
+    <section id="scr-vn" class="screen">
+      <div id="vn-bg" class="bg"></div>
+      <div id="vn-place"></div>
+      <img id="spr-nan" class="sprite left" alt="">
+      <div id="spr-npc-wrap"><img id="spr-npc" class="sprite right" alt=""><div id="spr-ph" class="placeholder"></div></div>
+      <div id="vn-box">
+        <div id="vn-name"></div>
+        <div id="vn-text"></div>
+        <div id="vn-next">▼</div>
+      </div>
+      <div id="vn-choices"></div>
+      <div id="dice-panel"></div>
+      <div id="vn-hud">
+        <span id="vn-date"></span>
+        <button class="mini" data-act="phone">手机</button>
+        <button class="mini" data-act="auto">自动</button>
+        <button class="mini" data-act="log">记录</button>
+        <button class="mini" data-act="skip">快进</button>
+      </div>
+    </section>
+
+    <!-- 日程笔记本 -->
+    <section id="scr-sched" class="screen">
+      <div id="tabs"></div>
+      <div class="nb">
+        <div class="nb-shadow"></div>
+        <div class="nb-body"></div>
+        <div class="nb-rings"></div>
+        <div class="nb-page"></div>
+        <div id="sub-panel"><div id="sub-list"></div><div id="sub-track"><div id="sub-thumb"></div></div></div>
+        <div id="cal">
+          <div id="cal-head"></div>
+          <div id="cal-inner"><div id="cal-rows"></div><div id="cal-grid"></div></div>
+        </div>
+        <div id="fx-bar"></div>
+        <div id="sched-btns">
+          <button class="btn grey" id="sb-clear">清空</button>
+          <button class="btn blue" id="sb-auto">系统推荐</button>
+          <button class="btn orange" id="sb-ok">确定</button>
+        </div>
+      </div>
+      <div id="side-hud"></div>
+    </section>
+
+    <!-- 属性 / 结算 共用 -->
+    <section id="scr-attr" class="screen">
+      <div id="at-portrait"></div>
+      <div id="at-title"></div>
+      <div id="at-box"><div id="at-head"></div><div id="at-rows"></div></div>
+      <div id="at-radar"><canvas id="radar" width="612" height="612"></canvas></div>
+      <div id="at-quick"><div class="qk-title">快捷选择</div><div id="at-cards"></div></div>
+      <div id="at-btns">
+        <button class="btn grey" id="ab-1">重置</button>
+        <button class="btn blue" id="ab-2">返回</button>
+        <button class="btn orange" id="ab-3">确认</button>
+      </div>
+      <div id="at-remain"></div>
+    </section>
+
+
+    <!-- 校园地图 · 周末 -->
+    <section id="scr-map" class="screen">
+      <div id="map-art"></div>
+      <div id="map-hot"></div>
+      <div id="map-side"></div>
+    </section>
+
+    <!-- 地点内部 -->
+    <section id="scr-loc" class="screen">
+      <div id="loc-bg" class="bg"></div>
+      <div id="loc-veil"></div>
+      <div id="loc-panel"></div>
+    </section>
+
+    <!-- 商店 -->
+    <section id="scr-shop" class="screen">
+      <div id="shop-bg" class="bg"></div>
+      <div id="shop-veil"></div>
+      <div id="shop-panel"></div>
+    </section>
+
+    <!-- 结局结算 -->
+    <section id="scr-end" class="screen"><div id="end-bg" class="bg"></div><div id="end-veil"></div><div id="end-wrap"></div></section>
+    <!-- CG 演出 -->
+    <div id="cg"><div id="cg-bg" class="bg"></div><div id="cg-figs"></div><div id="cg-tag"></div><div id="cg-title"></div><div id="cg-cap"></div></div>
+
+    <!-- 日期卡/大字 -->
+    <div id="card" class="overlay"><div id="card-inner"></div></div>
+
+    <!-- 手机 -->
+    <div id="phone" class="overlay">
+      <img id="phone-nan" src="assets/nan/phone.webp" alt="">
+      <div id="phone-dev">
+        <div id="phone-screen">
+          <div id="ph-top"><span id="ph-time"></span><span>恒永校园网 ▂▄▆</span></div>
+          <div id="ph-head"></div>
+          <div id="ph-body"></div>
+        </div>
+        <img id="phone-frame" src="assets/phone.png" alt="">
+      </div>
+      <button class="btn grey" id="phone-close">收起手机</button>
+    </div>
+
+    <!-- 背包 -->
+    <div id="bag" class="overlay"><div id="bag-inner"></div></div>
+
+    <!-- 人物档案 -->
+    <div id="profile" class="overlay"><div id="pf-inner"></div></div>
+    <!-- 通用弹窗 -->
+    <div id="modal" class="overlay"><div id="modal-inner"></div></div>
+    <div id="toast"></div>
+  </div>
+</div>
+<div id="view-tools" aria-label="画面显示">
+  <span id="view-hint">小窗口可放大阅读</span>
+  <button id="view-zoom" aria-pressed="false">放大阅读</button>
+</div>
+<script src="js/props.js?v=5f5f358436"></script><script src="js/data.js?v=5f5f358436"></script>
+<script src="js/data2.js?v=5f5f358436"></script>
+<script src="js/kongke.js?v=5f5f358436"></script>
+<script src="js/game.js?v=5f5f358436"></script>
+<script src="js/audio.js?v=5f5f358436"></script>
+<script src="js/title-components.js?v=5f5f358436"></script>
+<script src="js/character-ui.js?v=5f5f358436"></script>
+<script src="js/ui-accessibility.js?v=5f5f358436"></script>
+<script src="js/watch-px.js?v=5f5f358436"></script>
+<script src="js/judgment-ui.js?v=5f5f358436"></script>
+<script src="js/mobile.js?v=5f5f358436"></script>
+<script src="js/ui-motion.js?v=5f5f358436"></script>
+<script src="js/map-zoom.js?v=5f5f358436"></script><script src="js/campus-map.js?v=5f5f358436"></script><script src="js/phone-layout.js?v=5f5f358436"></script><script src="js/walkers.js?v=5f5f358436"></script><script src="js/luren.js?v=5f5f358436"></script><script src="js/bigmap.js?v=5f5f358436"></script>
+<script src="js/day.js?v=5f5f358436"></script><script src="js/ui.js?v=5f5f358436"></script><script src="js/menu.js?v=5f5f358436"></script>
+<script src="js/fx.js?v=5f5f358436"></script><script src="js/hud.js?v=5f5f358436"></script><script src="js/tip.js?v=5f5f358436"></script><script src="js/ink-dots.js?v=5f5f358436"></script><script src="js/ink-move.js?v=5f5f358436"></script><script src="js/ink-map.js?v=5f5f358436"></script><script src="js/ink-cut.js?v=5f5f358436"></script><script src="js/ink-stat.js?v=5f5f358436"></script><script src="js/ink-ui.js?v=5f5f358436"></script><script src="js/ink-top.js?v=5f5f358436"></script><script src="js/ink-talk.js?v=5f5f358436"></script><script src="js/ink-mind.js?v=5f5f358436"></script><script src="js/ink-month.js?v=5f5f358436"></script><script src="js/ink-phone.js?v=5f5f358436"></script><script src="js/ink-draft.js?v=5f5f358436"></script><script src="js/cover-data.js?v=5f5f358436"></script><script src="js/cover-tex.js?v=5f5f358436"></script><script src="js/ink-cover.js?v=5f5f358436"></script><script src="js/zhanshi.js?v=5f5f358436"></script></body>
+</html>

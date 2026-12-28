@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="打工">
+<defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#3b9ec4"/></pattern><pattern id="tape" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff7ea"/></pattern></defs>
+<path d="M12 20Q10 12 23 12L79 10Q90 9 90 23L92 83Q91 93 79 92L22 93Q10 95 10 83Z" fill="#a9dced"/><path d="M12 20Q10 12 23 12L79 10Q90 9 90 23L92 83Q91 93 79 92L22 93Q10 95 10 83Z" fill="url(#dots)"/>
+<path d="M19 36Q19 31 25 31H39V27Q39 18 48 18H58Q67 18 67 27V31H80Q87 31 87 38V77Q87 85 80 85H26Q19 85 19 77Z" fill="#fff7ea" stroke="#fff7ea" stroke-width="6"/>
+<path d="M39 35V26Q39 20 46 20H58Q65 20 65 26V35M45 34V28Q45 26 48 26H56Q59 26 59 28V34" fill="#ffd43b" stroke="#1d1a1a" stroke-width="2.5"/>
+<rect x="20" y="33" width="65" height="49" rx="7" fill="#8e6cc9" stroke="#1d1a1a" stroke-width="2.5"/>
+<path d="M21 36Q21 33 28 33H77Q84 33 84 39V49Q53 65 21 49Z" fill="#b99ce0" stroke="#1d1a1a" stroke-width="2.5"/>
+<rect x="47" y="48" width="11" height="14" rx="2" fill="#fff7ea" stroke="#1d1a1a" stroke-width="2"/><path d="M52 53V57" stroke="#e8728f" stroke-width="3"/>
+<circle cx="76" cy="77" r="14" fill="#fff7ea" stroke="#1d1a1a" stroke-width="2.5"/><circle cx="76" cy="77" r="10.5" fill="#ffd43b"/><path d="M76 69V77L82 80" stroke="#1d1a1a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<g transform="rotate(20 26 16)"><path d="M7 8H43L41 12 44 16 41 20 43 25H7L9 20 6 16 9 12Z" fill="#9ed9c0"/><path d="M7 8H43V25H7Z" fill="url(#tape)"/></g>
+<path d="M9 74L24 70 23 76 27 80 23 85 24 91 10 95 10 89 6 85 10 80Z" fill="#e8728f" stroke="#fff7ea" stroke-width="1.3"/>
+</svg>

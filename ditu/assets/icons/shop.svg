@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="网购">
+<defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#cf5f91"/></pattern><pattern id="tape" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff7ea"/></pattern></defs>
+<path d="M16 16Q12 10 24 11L82 15Q91 14 91 26L88 83Q90 94 78 93L18 90Q8 90 9 78L11 25Z" fill="#f6b2cd"/><path d="M16 16Q12 10 24 11L82 15Q91 14 91 26L88 83Q90 94 78 93L18 90Q8 90 9 78L11 25Z" fill="url(#dots)"/>
+<path d="M22 32L37 30 44 62 76 60 86 35 37 37" fill="#fff7ea" stroke="#fff7ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 35L84 33 75 60 43 62Z" fill="#ffd43b" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M22 29L34 29 44 69 77 67" fill="none" stroke="#1d1a1a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 40L51 54M61 39L61 53M74 38L70 52" stroke="#e8728f" stroke-width="4" stroke-linecap="round"/>
+<circle cx="49" cy="78" r="6.2" fill="#fff7ea" stroke="#1d1a1a" stroke-width="2.5"/><circle cx="74" cy="76" r="6.2" fill="#fff7ea" stroke="#1d1a1a" stroke-width="2.5"/><circle cx="49" cy="78" r="2" fill="#6ec3dd"/><circle cx="74" cy="76" r="2" fill="#6ec3dd"/>
+<g transform="rotate(-28 23 19)"><path d="M4 11L41 11 40 16 42 20 39 24 41 28 4 28 6 24 3 20 6 16Z" fill="#6ec3dd"/><path d="M4 11H41V28H4Z" fill="url(#tape)"/></g>
+<path d="M81 76L95 72 94 78 98 83 94 88 94 94 80 97 80 91 76 87 80 82Z" fill="#459fd1" stroke="#fff7ea" stroke-width="1.3"/>
+</svg>
